@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>do not look</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Special+Elite&display=swap');
+
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at center, #000000, #0a0a0a 80%);
+    color: #bbb;
+    font-family: 'Special Elite', monospace, monospace;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    user-select: none;
+    overflow: hidden;
+    position: relative;
+  }
+
+  h1 {
+    font-size: 3rem;
+    color: #ff4444;
+    text-shadow:
+      0 0 5px #ff4444,
+      0 0 10px #ff4444,
+      0 0 20px #ff4444,
+      0 0 40px #ff0000;
+    animation: flicker 2s infinite;
+    margin-bottom: 0.5em;
+    position: relative;
+  }
+
+  h1::before,
+  h1::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    overflow: hidden;
+    color: #ff4444;
+    clip-path: polygon(0 2%, 100% 2%, 100% 15%, 0 15%);
+    animation: glitch-anim 2s infinite linear alternate-reverse;
+  }
+  h1::after {
+    left: 2px;
+    text-shadow: -2px 0 #00fff9;
+    clip-path: polygon(0 85%, 100% 85%, 100% 100%, 0 100%);
+    animation-delay: 1s;
+  }
+
+  @keyframes glitch-anim {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+  }
+
+  @keyframes flicker {
+    0%, 100% {opacity: 1;}
+    40% {opacity: 0.3;}
+    60% {opacity: 0.6;}
+    80% {opacity: 0.4;}
+  }
+
+  p {
+    font-size: 1.25rem;
+    margin: 0.5em 0;
+    text-shadow: 0 0 10px #222;
+  }
+
+  #leave-link {
+    color: #888;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 10px 20px;
+    border: 1px solid #555;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    user-select: text;
+    cursor: pointer;
+    display: inline-block;
+  }
+
+  #leave-link:hover {
+    color: #fff;
+    border-color: #ff4444;
+    box-shadow:
+      0 0 5px #ff4444,
+      0 0 10px #ff4444,
+      0 0 20px #ff0000;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 20%;
+    left: 50%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255,0,0,0.5), transparent 70%);
+    filter: blur(50px);
+    transform: translateX(-50%);
+    pointer-events: none;
+    animation: pulse 3s infinite ease-in-out;
+  }
+
+  @keyframes pulse {
+    0%, 100% {opacity: 0.7;}
+    50% {opacity: 0.3;}
+  }
+
+  footer {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.8rem;
+    color: gray;
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 5px 15px;
+    border-radius: 6px;
+    user-select: text;
+    z-index: 1000;
+    line-height: 1.4;
+    text-align: center;
+    max-width: 90%;
+  }
+
+  footer a {
+    color: gray;
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+  <h1 data-text="Not everything is meant to be seen">Not everything is meant to be seen</h1>
+  <p>this wasn't meant to be found.</p>
+  <p><span id="leave-link">leave this place</span></p>
+
+  <footer>
+    Music: "<strong>Eternal Terror</strong>" by <a href="https://airyluvs.com/" target="_blank" rel="noopener noreferrer">ISAo</a><br>
+    Source: <a href="https://opengameart.org/content/eternal-terror" target="_blank" rel="noopener noreferrer">OpenGameArt.org</a><br>
+    Licensed under <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">OGA-BY 3.0</a> (You are free to share and adapt the material as long as you give appropriate credit.)
+  </footer>
+
+<script>
+  // Zene betöltése és automatikus lejátszás
+  const bgm = new Audio("dova_Eternal Terror_master.mp3");
+  bgm.loop = true;
+  bgm.volume = 0.2;
+
+  bgm.play().catch(() => {
+    document.body.addEventListener('click', () => {
+      bgm.play().catch(() => {});
+    }, { once: true });
+  });
+
+  // JS átirányítás – elrejti az URL-t hovernél
+  document.getElementById('leave-link').addEventListener('click', () => {
+    window.location.href = 'https://felhasznalonev.github.io/hidden-website/'; // ← IDE írd be a saját GitHub Pages linkedet
+  });
+</script>
+</body>
+</html>
